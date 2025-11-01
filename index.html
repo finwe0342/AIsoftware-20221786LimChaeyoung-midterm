@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <main>
+            <div class="left-column">
+                <header>
+                    <h1>♬Audio Visualizer</h1>
+                    <p class="subtitle">음원 파일을 업로드하고 실시간 시각화를 즐겨보세요</p>
+                </header>
+
+                <section class="upload-section">
+                    <label for="audioFile" class="file-label">
+                        <span class="file-button">📁 음원 파일 선택</span>
+                        <input type="file" id="audioFile" accept="audio/mp3,audio/wav,audio/mpeg,audio/*" hidden>
+                    </label>
+                    <p class="file-name" id="fileName">파일을 선택해주세요</p>
+                </section>
+
+            <section class="audio-section">
+                <audio id="audioElement" controls></audio>
+            </section>
+
+                <section class="controls-section">
+                    <button id="playPauseBtn" class="control-btn" disabled>▶ 재생</button>
+                    <button id="styleBtn" class="control-btn">스타일 변경</button>
+                </section>
+
+                <section class="intensity-section">
+                    <label for="intensitySlider" class="intensity-label">
+                        <span>파형 강도: <span id="intensityValue">100</span>%</span>
+                        <input type="range" id="intensitySlider" min="0" max="200" value="100" step="5">
+                    </label>
+                </section>
+
+                <section class="color-palette-section">
+                    <h2>🎨 컬러 팔레트</h2>
+                    <div class="color-palette">
+                        <button class="color-btn default-btn" data-color="" title="기본 (그라데이션)">
+                            <span>기본</span>
+                        </button>
+                        <button class="color-btn" data-color="#FF0000" style="background-color: #FF0000;" title="빨간색"></button>
+                        <button class="color-btn" data-color="#FF8C00" style="background-color: #FF8C00;" title="주황색"></button>
+                        <button class="color-btn" data-color="#FFFF00" style="background-color: #FFFF00;" title="노란색"></button>
+                        <button class="color-btn" data-color="#00FF00" style="background-color: #00FF00;" title="연두색"></button>
+                        <button class="color-btn" data-color="#00FFFF" style="background-color: #00FFFF;" title="청록색"></button>
+                        <button class="color-btn" data-color="#0066FF" style="background-color: #0066FF;" title="파란색"></button>
+                        <button class="color-btn" data-color="#FF00FF" style="background-color: #FF00FF;" title="보라색"></button>
+                    </div>
+                    <p class="current-color-text">선택된 색상: <span id="currentColorDisplay">기본 (그라데이션)</span></p>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section class="visualization-section">
+                    <canvas id="visualizationCanvas"></canvas>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
